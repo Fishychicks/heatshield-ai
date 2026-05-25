@@ -1,0 +1,802 @@
+<!DOCTYPE html><html lang="en"><head>
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get a Quote — Heatshield AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fdf8f0;
+  --dark: #110f0a;
+  --brand: #3a6be0;
+  --brand-light: #6b96f5;
+  --heat: #e85528;
+  --amber: #e8a02a;
+  --amber-light: #fce8c0;
+  --text: #1a1710;
+  --muted: #7a7060;
+  --border: #e8e0d0;
+  --card: #ffffff;
+  --font-head: 'Space Grotesk', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --shadow: 0 4px 24px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,0.12);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── NAV ─── */
+nav {
+  background: rgba(253,248,240,0.95);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 100;
+}
+.nav-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 32px;
+}
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo img { width: 32px; height: 32px; object-fit: contain; }
+.logo-text { font-family: var(--font-head); font-weight: 700; font-size: 17px; color: var(--text); }
+.logo-text span { color: var(--brand); }
+.nav-back {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 14px; font-weight: 600; color: var(--muted);
+  text-decoration: none; transition: color 0.15s;
+}
+.nav-back:hover { color: var(--text); }
+
+/* ─── LAYOUT ─── */
+.page-wrap {
+  max-width: 1100px; margin: 0 auto;
+  padding: 56px 32px 80px;
+  display: grid; grid-template-columns: 1fr 380px; gap: 60px;
+  align-items: start;
+}
+
+/* ─── LEFT: FORM ─── */
+.form-header { margin-bottom: 40px; }
+.form-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 700; letter-spacing: 1.2px;
+  text-transform: uppercase; color: var(--brand); margin-bottom: 14px;
+}
+.form-tag::before { content:''; width:16px; height:2px; background:var(--brand); border-radius:1px; }
+.form-title {
+  font-family: var(--font-head); font-size: clamp(28px, 3vw, 40px);
+  font-weight: 700; letter-spacing: -1px; line-height: 1.15;
+  margin-bottom: 12px;
+}
+.form-sub { font-size: 16px; color: var(--muted); line-height: 1.6; }
+
+/* Progress bar */
+.progress-wrap { margin-bottom: 40px; }
+.progress-steps {
+  display: flex; align-items: center; gap: 0; margin-bottom: 8px;
+}
+.prog-step {
+  display: flex; align-items: center; gap: 0; flex: 1;
+}
+.prog-dot {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; flex-shrink: 0;
+  background: var(--border); color: var(--muted);
+  transition: all 0.3s;
+}
+.prog-dot.active { background: var(--brand); color: #fff; }
+.prog-dot.done { background: var(--amber); color: #fff; }
+.prog-line {
+  flex: 1; height: 2px; background: var(--border);
+  transition: background 0.3s;
+}
+.prog-line.done { background: var(--amber); }
+.prog-labels {
+  display: flex; justify-content: space-between;
+  font-size: 11px; color: var(--muted); font-weight: 600;
+  letter-spacing: 0.3px; padding: 0 4px;
+}
+
+/* Steps */
+.form-step { display: none; }
+.form-step.active { display: block; animation: fadeUp 0.3s ease; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+
+.step-question {
+  font-family: var(--font-head); font-size: 22px; font-weight: 700;
+  margin-bottom: 8px; color: var(--text);
+}
+.step-hint { font-size: 14px; color: var(--muted); margin-bottom: 28px; line-height: 1.5; }
+
+/* Select */
+.field-label { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 10px; display: block; }
+select, input[type="tel"], input[type="text"], input[type="email"], input[type="number"] {
+  width: 100%; padding: 14px 18px; font-size: 16px;
+  font-family: var(--font-body); color: var(--text);
+  background: var(--card); border: 1.5px solid var(--border);
+  border-radius: 12px; outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  appearance: none; -webkit-appearance: none;
+  cursor: pointer;
+}
+select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237a7060' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 44px; }
+select:focus, input[type="tel"]:focus, input[type="text"]:focus, input[type="email"]:focus, input[type="number"]:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(58,107,224,0.12); }
+.text-input { cursor: text; }
+.field-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; }
+@media (max-width: 480px) { .field-grid { grid-template-columns: 1fr; } }
+
+/* Option cards (coverage & trigger) */
+.option-cards { display: grid; gap: 12px; }
+.option-cards.cols-2 { grid-template-columns: 1fr 1fr; }
+.option-cards.cols-4 { grid-template-columns: repeat(4,1fr); }
+.opt-card {
+  border: 1.5px solid var(--border); border-radius: 16px;
+  padding: 20px 18px; cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+  background: var(--card); position: relative;
+}
+.opt-card:hover { border-color: var(--brand); transform: translateY(-2px); }
+.opt-card.selected { border-color: var(--brand); background: rgba(58,107,224,0.05); }
+.opt-card.selected::after {
+  content: '✓'; position: absolute; top: 12px; right: 14px;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--brand); color: #fff;
+  font-size: 12px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.opt-card input[type="radio"] { display: none; }
+.opt-title { font-family: var(--font-head); font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.opt-sub { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.opt-badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; margin-bottom: 8px; background: var(--amber-light); color: #b87820; }
+
+/* Trigger cards */
+.trig-card { text-align: center; padding: 24px 12px; }
+.trig-temp { font-family: var(--font-head); font-size: 32px; font-weight: 800; line-height: 1; margin-bottom: 4px; }
+.trig-unit { font-size: 14px; color: var(--muted); }
+.trig-card.selected .trig-temp { color: var(--brand); }
+
+/* Phone field */
+.phone-wrap { position: relative; }
+.phone-prefix {
+  position: absolute; left: 18px; top: 50%; transform: translateY(-50%);
+  font-size: 16px; color: var(--muted); font-weight: 600; pointer-events: none;
+}
+.phone-input { padding-left: 52px !important; }
+.paynow-note {
+  margin-top: 12px; display: flex; align-items: flex-start; gap: 10px;
+  background: var(--amber-light); border: 1px solid rgba(232,160,42,0.3);
+  border-radius: 10px; padding: 12px 14px;
+  font-size: 13px; color: #7a5010; line-height: 1.5;
+}
+.paynow-note strong { font-weight: 700; }
+
+/* Buttons */
+.form-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 36px; }
+.btn-next {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: linear-gradient(135deg, var(--heat), var(--amber));
+  color: #fff; font-weight: 700; font-size: 16px;
+  padding: 14px 30px; border-radius: 50px; border: none;
+  cursor: pointer; font-family: var(--font-body);
+  box-shadow: 0 4px 16px rgba(232,85,40,0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-next:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,85,40,0.4); }
+.btn-next:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+.btn-back {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: transparent; color: var(--muted); font-weight: 600;
+  font-size: 15px; padding: 14px 4px; border: none;
+  cursor: pointer; font-family: var(--font-body);
+  transition: color 0.15s;
+}
+.btn-back:hover { color: var(--text); }
+
+/* ─── SUCCESS SCREEN ─── */
+#success-screen {
+  display: none; text-align: center; padding: 40px 20px;
+  animation: fadeUp 0.4s ease;
+}
+#success-screen.active { display: block; }
+.success-icon {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--heat), var(--amber));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px; margin: 0 auto 24px;
+  box-shadow: 0 8px 24px rgba(232,85,40,0.35);
+}
+.success-title { font-family: var(--font-head); font-size: 32px; font-weight: 700; margin-bottom: 12px; }
+.success-sub { font-size: 16px; color: var(--muted); max-width: 400px; margin: 0 auto 32px; line-height: 1.65; }
+.success-summary {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 24px; text-align: left;
+  max-width: 480px; margin: 0 auto 28px;
+  box-shadow: var(--shadow);
+}
+.sum-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+.sum-row:last-child { border-bottom: none; }
+.sum-label { color: var(--muted); font-weight: 500; }
+.sum-val { font-weight: 700; color: var(--text); }
+.btn-home {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--brand); color: #fff; font-weight: 700; font-size: 15px;
+  padding: 13px 28px; border-radius: 50px; text-decoration: none;
+  transition: background 0.2s;
+}
+.btn-home:hover { background: #2a5bd0; }
+
+/* ─── RIGHT: SUMMARY CARD ─── */
+.summary-card {
+  background: var(--dark); border-radius: 24px; padding: 32px;
+  color: #fff; position: sticky; top: 100px;
+  box-shadow: var(--shadow-lg);
+}
+.sumcard-title { font-family: var(--font-head); font-size: 16px; font-weight: 700; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 24px; }
+.sumcard-row { display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.08); gap: 16px; }
+.sumcard-row:last-of-type { border-bottom: none; }
+.sumcard-label { font-size: 13px; color: rgba(255,255,255,0.45); flex-shrink: 0; }
+.sumcard-val { font-size: 14px; font-weight: 700; color: #fff; text-align: right; }
+.sumcard-val.empty { color: rgba(255,255,255,0.2); font-weight: 400; font-style: italic; }
+.sumcard-divider { height: 1px; background: rgba(255,255,255,0.08); margin: 8px 0; }
+.sumcard-payout {
+  margin-top: 20px; background: rgba(232,160,42,0.12);
+  border: 1px solid rgba(232,160,42,0.3); border-radius: 12px; padding: 16px;
+  margin-bottom: 12px;
+}
+.sumcard-payout-label { font-size: 11px; font-weight: 700; color: rgba(232,160,42,0.7); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
+.sumcard-payout-amount { font-family: var(--font-head); font-size: 36px; font-weight: 800; color: var(--amber); letter-spacing: -1px; }
+.sumcard-payout-note { font-size: 12px; color: rgba(255,255,255,0.35); margin-top: 4px; line-height: 1.5; }
+.sumcard-premium {
+  background: rgba(58,107,224,0.12);
+  border: 1px solid rgba(58,107,224,0.3); border-radius: 12px; padding: 16px;
+}
+.sumcard-premium-label { font-size: 11px; font-weight: 700; color: rgba(107,150,245,0.8); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
+.sumcard-premium-amount { font-family: var(--font-head); font-size: 28px; font-weight: 800; color: var(--brand-light); letter-spacing: -0.5px; }
+.sumcard-premium-note { font-size: 12px; color: rgba(255,255,255,0.35); margin-top: 4px; line-height: 1.5; }
+.sumcard-saving { display:inline-block; margin-top:6px; font-size:11px; font-weight:700; color:#4ade80; background:rgba(74,222,128,0.1); border-radius:4px; padding:2px 8px; }
+.sumcard-trust { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+.trust-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: rgba(255,255,255,0.35); }
+.trust-row::before { content: '✓'; color: #4ade80; font-weight: 700; }
+
+/* ─── MOBILE ─── */
+@media (max-width: 820px) {
+  .page-wrap { grid-template-columns: 1fr; gap: 40px; padding: 36px 20px 60px; }
+  .summary-card { position: static; order: -1; }
+  .option-cards.cols-4 { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 480px) {
+  .option-cards.cols-2 { grid-template-columns: 1fr; }
+  .nav-inner { padding: 14px 20px; }
+  .form-title { font-size: 26px; }
+}
+</style>
+</head>
+<body data-cc-id="cc-1" style="cursor: crosshair; background-color: rgb(245, 243, 241);">
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <img src="uploads/logo-1776935520931.png" alt="Heatshield AI">
+      <span class="logo-text">Heatshield<span> AI</span></span>
+    </a>
+    <a href="index.html" class="nav-back">← Back to home</a>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <!-- LEFT: FORM -->
+  <div>
+    <div class="form-header">
+      <div class="form-tag">Get a Quote</div>
+      <h1 class="form-title">Your personalised<br>heat coverage plan</h1>
+      <p class="form-sub">Answer 4 quick questions. No medical checks, no agent calls.</p>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-wrap" id="progress-wrap">
+      <div class="progress-steps">
+        <div class="prog-step">
+          <div class="prog-dot done" id="dot-1">✓</div>
+          <div class="prog-line done" id="line-1"></div>
+        </div>
+        <div class="prog-step">
+          <div class="prog-dot done" id="dot-2">✓</div>
+          <div class="prog-line done" id="line-2"></div>
+        </div>
+        <div class="prog-step">
+          <div class="prog-dot done" id="dot-3">✓</div>
+          <div class="prog-line done" id="line-3"></div>
+        </div>
+        <div class="prog-step">
+          <div class="prog-dot done" id="dot-4">✓</div>
+          <div class="prog-line done" id="line-4"></div>
+        </div>
+        <div class="prog-step">
+          <div class="prog-dot active" id="dot-5">5</div>
+          <div class="prog-line" id="line-5" style="display:none"></div>
+        </div>
+      </div>
+      <div class="prog-labels">
+        <span>Location</span>
+        <span>Coverage</span>
+        <span>Trigger</span>
+        <span>Amount</span>
+        <span>Payout</span>
+      </div>
+    </div>
+
+    <!-- STEP 1: Location -->
+    <div class="form-step" id="step-1">
+      <div class="step-question">Where are you located?</div>
+      <div class="step-hint">We use your town's nearest NEA weather station to track heat events.</div>
+      <label class="field-label" for="location-select">Select your town</label>
+      <select id="location-select">
+        <option value="">— Choose your town —</option>
+        <optgroup label="North East">
+          <option value="Punggol">Punggol</option>
+          <option value="Sengkang">Sengkang</option>
+          <option value="Hougang">Hougang</option>
+          <option value="Serangoon">Serangoon</option>
+        </optgroup>
+        <optgroup label="East">
+          <option value="Pasir Ris">Pasir Ris</option>
+          <option value="Tampines">Tampines</option>
+          <option value="Bedok">Bedok</option>
+          <option value="Changi">Changi</option>
+          <option value="Geylang">Geylang</option>
+          <option value="Katong">Katong</option>
+        </optgroup>
+        <optgroup label="Central">
+          <option value="Boon Keng">Boon Keng</option>
+          <option value="Queenstown">Queenstown</option>
+          <option value="Toa Payoh">Toa Payoh</option>
+          <option value="Bishan">Bishan</option>
+          <option value="Ang Mo Kio">Ang Mo Kio</option>
+          <option value="Novena">Novena</option>
+          <option value="Orchard">Orchard</option>
+          <option value="Bukit Timah">Bukit Timah</option>
+          <option value="Clementi">Clementi</option>
+        </optgroup>
+        <optgroup label="North">
+          <option value="Yishun">Yishun</option>
+          <option value="Woodlands">Woodlands</option>
+          <option value="Sembawang">Sembawang</option>
+          <option value="Yio Chu Kang">Yio Chu Kang</option>
+        </optgroup>
+        <optgroup label="West">
+          <option value="Jurong East">Jurong East</option>
+          <option value="Jurong West">Jurong West</option>
+          <option value="Boon Lay">Boon Lay</option>
+          <option value="Bukit Batok">Bukit Batok</option>
+          <option value="Bukit Panjang">Bukit Panjang</option>
+          <option value="Choa Chu Kang">Choa Chu Kang</option>
+        </optgroup>
+      </select>
+      <div class="form-nav">
+        <div></div>
+        <button class="btn-next" id="next-1">Next →</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: Coverage Period -->
+    <div class="form-step" id="step-2">
+      <div class="step-question">How long do you want coverage?</div>
+      <div class="step-hint">Both options include automatic payouts every time the trigger is hit.</div>
+      <div class="option-cards cols-2">
+        <label class="opt-card" id="card-6m">
+          <input type="radio" name="coverage" value="6">
+          <div class="opt-badge">Flexible</div>
+          <div class="opt-title">6 Months</div>
+          <div class="opt-sub">Ideal for seasonal coverage during Singapore's hottest months (Apr–Sep).</div>
+        </label>
+        <label class="opt-card selected" id="card-12m">
+          <input type="radio" name="coverage" value="12">
+          <div class="opt-badge">Best Value</div>
+          <div class="opt-title">1 Year</div>
+          <div class="opt-sub">Full-year protection. Best value — save up to 20% versus 2× 6-month plans.</div>
+        </label>
+      </div>
+      <div class="form-nav">
+        <button class="btn-back" onclick="goStep(1)">← Back</button>
+        <button class="btn-next" id="next-2">Next →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Trigger -->
+    <div class="form-step" id="step-3">
+      <div class="step-question">At what temperature should we pay you?</div>
+      <div class="step-hint">A lower trigger means more frequent payouts. A higher trigger means larger lump sums per event.</div>
+      <div class="option-cards cols-4">
+        <label class="opt-card trig-card selected" id="card-35">
+          <input type="radio" name="trigger" value="35">
+          <div class="trig-temp">35°</div>
+          <div class="trig-unit">Most common</div>
+        </label>
+        <label class="opt-card trig-card" id="card-36">
+          <input type="radio" name="trigger" value="36">
+          <div class="trig-temp">36°</div>
+          <div class="trig-unit">Common</div>
+        </label>
+        <label class="opt-card trig-card" id="card-37">
+          <input type="radio" name="trigger" value="37">
+          <div class="trig-temp">37°</div>
+          <div class="trig-unit">Hot days only</div>
+        </label>
+        <label class="opt-card trig-card" id="card-38">
+          <input type="radio" name="trigger" value="38">
+          <div class="trig-temp">38°</div>
+          <div class="trig-unit">Extreme heat</div>
+        </label>
+      </div>
+      <div class="form-nav">
+        <button class="btn-back" onclick="goStep(2)">← Back</button>
+        <button class="btn-next" id="next-3">Next →</button>
+      </div>
+    </div>
+
+    <!-- STEP 4: Coverage Amount -->
+    <div class="form-step" id="step-4">
+      <div class="step-question">How much would you like per payout?</div>
+      <div class="step-hint">This is the lump sum you receive each time the temperature hits your trigger. Higher coverage = higher monthly premium.</div>
+      <div class="option-cards cols-2">
+        <label class="opt-card selected" id="card-200">
+          <input type="radio" name="amount" value="200">
+          <div class="opt-badge">Entry</div>
+          <div class="opt-title">S$200 / trigger</div>
+          <div class="opt-sub">Light coverage for individuals. Great for covering extra costs on hot days.</div>
+        </label>
+        <label class="opt-card" id="card-500">
+          <input type="radio" name="amount" value="500">
+          <div class="opt-badge">Most Popular</div>
+          <div class="opt-title">S$500 / trigger</div>
+          <div class="opt-sub">The sweet spot. Covers families and small teams comfortably.</div>
+        </label>
+        <label class="opt-card" id="card-1000">
+          <input type="radio" name="amount" value="1000">
+          <div class="opt-badge">Enhanced</div>
+          <div class="opt-title">S$1,000 / trigger</div>
+          <div class="opt-sub">Ideal for businesses and outdoor teams where heat means real revenue loss.</div>
+        </label>
+        <label class="opt-card" id="card-2000">
+          <input type="radio" name="amount" value="2000">
+          <div class="opt-badge">Premium</div>
+          <div class="opt-title">S$2,000 / trigger</div>
+          <div class="opt-sub">Maximum protection for large teams, SMEs, and high-impact operations.</div>
+        </label>
+      </div>
+      <div class="form-nav">
+        <button class="btn-back" onclick="goStep(3)">← Back</button>
+        <button class="btn-next" id="next-4">Next →</button>
+      </div>
+    </div>
+
+    <!-- STEP 5: Contact -->
+    <div class="form-step active" id="step-5">
+      <div class="step-question">Tell us about you</div>
+      <div class="step-hint">We need a few details to issue your policy and send your automatic payouts.</div>
+
+      <div class="field-grid">
+        <div>
+          <label class="field-label" for="name-input">Full name</label>
+          <input type="text" id="name-input" class="text-input" placeholder="e.g. Tan Wei Ming" autocomplete="name">
+        </div>
+        <div>
+          <label class="field-label" for="age-input">Age</label>
+          <input type="number" id="age-input" class="text-input" placeholder="e.g. 32" min="18" max="99" inputmode="numeric">
+        </div>
+      </div>
+
+      <label class="field-label" for="email-input" style="margin-top:18px">Email address</label>
+      <input type="email" id="email-input" class="text-input" placeholder="you@example.com" autocomplete="email">
+
+      <label class="field-label" for="mobile-input" style="margin-top:18px">Singapore mobile number</label>
+      <div class="phone-wrap">
+        <span class="phone-prefix">+65</span>
+        <input type="tel" id="mobile-input" class="phone-input" placeholder="9123 4567" maxlength="8" inputmode="numeric">
+      </div>
+      <div class="paynow-note">
+        💸 <span><strong>Payouts via PayNow:</strong> Your payout will be automatically transferred to the PayNow account registered to this mobile number within 24 hours of a trigger event. Make sure your number is PayNow-linked.</span>
+      </div>
+      <div class="form-nav">
+        <button class="btn-back" onclick="goStep(4)">← Back</button>
+        <button class="btn-next" id="next-5" disabled="" onclick="submitForm()">Proceed to Payment →</button>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div id="success-screen">
+      <div class="success-icon">✓</div>
+      <h2 class="success-title">You're all set!</h2>
+      <p class="success-sub">Your quote has been submitted. Our team will confirm your plan via SMS within 1 business day.</p>
+      <div class="success-summary" id="success-summary"></div>
+      <a href="index.html" class="btn-home">← Back to Heatshield AI</a>
+    </div>
+  </div>
+
+  <!-- RIGHT: LIVE SUMMARY CARD -->
+  <div class="summary-card">
+    <div class="sumcard-title">Your Quote Summary</div>
+    <div class="sumcard-row">
+      <span class="sumcard-label">📍 Location</span>
+      <span class="sumcard-val" id="sum-location">Toa Payoh</span>
+    </div>
+    <div class="sumcard-row">
+      <span class="sumcard-label">📅 Coverage</span>
+      <span class="sumcard-val" id="sum-coverage">1 Year</span>
+    </div>
+    <div class="sumcard-row">
+      <span class="sumcard-label">🌡️ Trigger</span>
+      <span class="sumcard-val" id="sum-trigger">35°C threshold</span>
+    </div>
+    <div class="sumcard-row">
+      <span class="sumcard-label">💰 Payout Amount</span>
+      <span class="sumcard-val" id="sum-amount">S$200 per trigger</span>
+    </div>
+    <div class="sumcard-row">
+      <span class="sumcard-label">👤 Name</span>
+      <span class="sumcard-val empty" id="sum-name">Not entered</span>
+    </div>
+    <div class="sumcard-row">
+      <span class="sumcard-label">✉️ Email</span>
+      <span class="sumcard-val empty" id="sum-email">Not entered</span>
+    </div>
+    <div class="sumcard-row">
+      <span class="sumcard-label">📱 Mobile</span>
+      <span class="sumcard-val empty" id="sum-mobile">Not entered</span>
+    </div>
+    <div class="sumcard-divider"></div>
+    <div class="sumcard-payout">
+      <div class="sumcard-payout-label">Payout per trigger event</div>
+      <div class="sumcard-payout-amount" id="sum-payout">S$200</div>
+      <div class="sumcard-payout-note" id="sum-payout-note">deposited via PayNow within 24 hrs of each trigger.</div>
+    </div>
+    <div class="sumcard-premium">
+      <div class="sumcard-premium-label">Monthly premium</div>
+      <div class="sumcard-premium-amount" id="sum-premium">S$10 / month</div>
+      <div class="sumcard-premium-note" id="sum-premium-note">Total S$120 for 12 months.</div>
+      <div id="sum-saving" style="display: inline-block;" class="sumcard-saving">✓ Saving S$24 vs monthly billing</div>
+    </div>
+    <div class="sumcard-trust">
+      <div class="trust-row">Zero-claim automatic payouts</div>
+      <div class="trust-row">NEA-verified temperature data</div>
+      <div class="trust-row">PayNow instant transfer</div>
+      <div class="trust-row">MAS-regulated insurer</div>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentStep = 1;
+const state = { location: '', coverage: '', trigger: '', amount: '', name: '', age: '', email: '', mobile: '' };
+
+// Premium matrix: [payout amount][trigger temp] → base monthly premium (SGD)
+// 6-month plan: full rate; 12-month plan: 15% discount
+const premiumBase = {
+  200:  { 35: 12, 36: 9,  37: 7,  38: 5  },
+  500:  { 35: 22, 36: 18, 37: 14, 38: 10 },
+  1000: { 35: 38, 36: 30, 37: 24, 38: 18 },
+  2000: { 35: 65, 36: 52, 37: 40, 38: 30 }
+};
+
+function calcPremium() {
+  if (!state.coverage || !state.trigger || !state.amount) return null;
+  const base = premiumBase[parseInt(state.amount)][parseInt(state.trigger)];
+  const isYear = state.coverage === '12';
+  const monthly = isYear ? Math.round(base * 0.85) : base;
+  const total = monthly * parseInt(state.coverage);
+  return { monthly, total, saved: isYear ? Math.round(base * 12 - total) : 0 };
+}
+
+function goStep(n) {
+  document.getElementById('step-' + currentStep).classList.remove('active');
+  currentStep = n;
+  document.getElementById('step-' + currentStep).classList.add('active');
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateProgress() {
+  for (let i = 1; i <= 5; i++) {
+    const dot = document.getElementById('dot-' + i);
+    const line = document.getElementById('line-' + i);
+    dot.classList.remove('active', 'done');
+    if (i < currentStep) { dot.classList.add('done'); dot.textContent = '✓'; if (line) line.classList.add('done'); }
+    else if (i === currentStep) { dot.classList.add('active'); dot.textContent = i; if (line) line.classList.remove('done'); }
+    else { dot.textContent = i; if (line) line.classList.remove('done'); }
+  }
+}
+
+function updateSummaryCard() {
+  const loc = document.getElementById('sum-location');
+  const cov = document.getElementById('sum-coverage');
+  const trig = document.getElementById('sum-trigger');
+  const amt = document.getElementById('sum-amount');
+  const mob = document.getElementById('sum-mobile');
+  const pay = document.getElementById('sum-payout');
+  const payNote = document.getElementById('sum-payout-note');
+  const prem = document.getElementById('sum-premium');
+  const premNote = document.getElementById('sum-premium-note');
+  const saving = document.getElementById('sum-saving');
+
+  if (state.location) { loc.textContent = state.location; loc.classList.remove('empty'); }
+  else { loc.textContent = 'Not selected'; loc.classList.add('empty'); }
+
+  if (state.coverage) { cov.textContent = state.coverage === '6' ? '6 Months' : '1 Year'; cov.classList.remove('empty'); }
+  else { cov.textContent = 'Not selected'; cov.classList.add('empty'); }
+
+  if (state.trigger) { trig.textContent = state.trigger + '°C threshold'; trig.classList.remove('empty'); }
+  else { trig.textContent = 'Not selected'; trig.classList.add('empty'); }
+
+  if (state.amount) {
+    amt.textContent = 'S$' + parseInt(state.amount).toLocaleString() + ' per trigger';
+    amt.classList.remove('empty');
+    pay.textContent = 'S$' + parseInt(state.amount).toLocaleString();
+    payNote.textContent = 'deposited via PayNow within 24 hrs of each trigger.';
+  } else {
+    amt.textContent = 'Not selected'; amt.classList.add('empty');
+    pay.textContent = '—';
+    payNote.textContent = 'Select your coverage amount to see payout.';
+  }
+
+  if (state.mobile) { mob.textContent = '+65 ' + state.mobile; mob.classList.remove('empty'); }
+  else { mob.textContent = 'Not entered'; mob.classList.add('empty'); }
+
+  const nameEl = document.getElementById('sum-name');
+  const emailEl = document.getElementById('sum-email');
+  if (state.name && state.name.trim()) { nameEl.textContent = state.name.trim(); nameEl.classList.remove('empty'); }
+  else { nameEl.textContent = 'Not entered'; nameEl.classList.add('empty'); }
+  if (state.email) { emailEl.textContent = state.email; emailEl.classList.remove('empty'); }
+  else { emailEl.textContent = 'Not entered'; emailEl.classList.add('empty'); }
+
+  const calc = calcPremium();
+  if (calc) {
+    prem.textContent = 'S$' + calc.monthly + ' / month';
+    premNote.textContent = 'Total S$' + calc.total + ' for ' + (state.coverage === '6' ? '6 months' : '12 months') + '.';
+    if (calc.saved > 0) {
+      saving.style.display = 'inline-block';
+      saving.textContent = '✓ Saving S$' + calc.saved + ' vs monthly billing';
+    } else {
+      saving.style.display = 'none';
+    }
+  } else {
+    prem.textContent = '—';
+    premNote.textContent = 'Select coverage period, trigger & amount to see your premium.';
+    saving.style.display = 'none';
+  }
+}
+
+// Always reset to step 1 on page load
+window.addEventListener('pageshow', () => {
+  currentStep = 1;
+  state.location = ''; state.coverage = ''; state.trigger = ''; state.amount = '';
+  state.name = ''; state.age = ''; state.email = ''; state.mobile = '';
+  // Reset UI
+  document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+  document.getElementById('step-1').classList.add('active');
+  document.getElementById('progress-wrap').style.display = '';
+  document.getElementById('success-screen').classList.remove('active');
+  // Reset inputs
+  locationSelect.value = '';
+  document.querySelectorAll('input[name="coverage"], input[name="trigger"], input[name="amount"]').forEach(r => { r.checked = false; r.closest('.opt-card').classList.remove('selected'); });
+  if (nameInput) nameInput.value = '';
+  if (ageInput) ageInput.value = '';
+  if (emailInput) emailInput.value = '';
+  if (mobileInput) mobileInput.value = '';
+  // Reset next buttons
+  ['next-1','next-2','next-3','next-4','next-5'].forEach(id => { const el = document.getElementById(id); if(el) el.disabled = true; });
+  updateProgress();
+  updateSummaryCard();
+});
+
+// Step 1: Location
+const locationSelect = document.getElementById('location-select');
+locationSelect.addEventListener('change', () => {
+  state.location = locationSelect.value;
+  document.getElementById('next-1').disabled = !state.location;
+  updateSummaryCard();
+});
+document.getElementById('next-1').addEventListener('click', () => goStep(2));
+
+// Step 2: Coverage
+document.querySelectorAll('input[name="coverage"]').forEach(r => {
+  r.addEventListener('change', () => {
+    state.coverage = r.value;
+    document.querySelectorAll('input[name="coverage"]').forEach(x => x.closest('.opt-card').classList.remove('selected'));
+    r.closest('.opt-card').classList.add('selected');
+    document.getElementById('next-2').disabled = false;
+    updateSummaryCard();
+  });
+});
+document.getElementById('next-2').addEventListener('click', () => goStep(3));
+
+// Step 3: Trigger
+document.querySelectorAll('input[name="trigger"]').forEach(r => {
+  r.addEventListener('change', () => {
+    state.trigger = r.value;
+    document.querySelectorAll('input[name="trigger"]').forEach(x => x.closest('.opt-card').classList.remove('selected'));
+    r.closest('.opt-card').classList.add('selected');
+    document.getElementById('next-3').disabled = false;
+    updateSummaryCard();
+  });
+});
+document.getElementById('next-3').addEventListener('click', () => goStep(4));
+
+// Step 4: Amount
+document.querySelectorAll('input[name="amount"]').forEach(r => {
+  r.addEventListener('change', () => {
+    state.amount = r.value;
+    document.querySelectorAll('input[name="amount"]').forEach(x => x.closest('.opt-card').classList.remove('selected'));
+    r.closest('.opt-card').classList.add('selected');
+    document.getElementById('next-4').disabled = false;
+    updateSummaryCard();
+  });
+});
+document.getElementById('next-4').addEventListener('click', () => goStep(5));
+
+// Step 5: Personal details + Mobile
+const nameInput = document.getElementById('name-input');
+const ageInput = document.getElementById('age-input');
+const emailInput = document.getElementById('email-input');
+const mobileInput = document.getElementById('mobile-input');
+
+function validateStep5() {
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.email);
+  const ageOk = state.age && parseInt(state.age) >= 18 && parseInt(state.age) <= 99;
+  const nameOk = state.name.trim().length >= 2;
+  const mobileOk = state.mobile.length === 8;
+  document.getElementById('next-5').disabled = !(nameOk && ageOk && emailOk && mobileOk);
+}
+
+nameInput.addEventListener('input', () => { state.name = nameInput.value; updateSummaryCard(); validateStep5(); });
+ageInput.addEventListener('input', () => {
+  ageInput.value = ageInput.value.replace(/\D/g, '').slice(0, 2);
+  state.age = ageInput.value;
+  updateSummaryCard(); validateStep5();
+});
+emailInput.addEventListener('input', () => { state.email = emailInput.value.trim(); updateSummaryCard(); validateStep5(); });
+mobileInput.addEventListener('input', () => {
+  mobileInput.value = mobileInput.value.replace(/\D/g, '').slice(0, 8);
+  state.mobile = mobileInput.value;
+  updateSummaryCard(); validateStep5();
+});
+
+// Submit
+function submitForm() {
+  document.getElementById('progress-wrap').style.display = 'none';
+  document.getElementById('step-5').classList.remove('active');
+
+  const calc = calcPremium();
+
+  // Store order in sessionStorage for payment page
+  sessionStorage.setItem('heatshield_order', JSON.stringify({
+    location: state.location,
+    coverage: state.coverage,
+    trigger: state.trigger,
+    amount: state.amount,
+    name: state.name.trim(),
+    age: state.age,
+    email: state.email,
+    mobile: state.mobile,
+    monthly: calc.monthly,
+    total: calc.total,
+    payout: parseInt(state.amount)
+  }));
+
+  // Redirect to payment page
+  window.location.href = 'payment.html';
+}
+</script>
+
+<script src="chat-widget.js"></script>
+
+</body></html>

@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About Us — Heatshield AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #fdf8f0;
+  --dark: #110f0a;
+  --dark2: #1a1610;
+  --brand: #3a6be0;
+  --brand-light: #6b96f5;
+  --heat: #e85528;
+  --amber: #e8a02a;
+  --amber-light: #fce8c0;
+  --text: #1a1710;
+  --muted: #7a7060;
+  --border: #e8e0d0;
+  --card: #ffffff;
+  --font-head: 'Space Grotesk', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --shadow: 0 4px 24px rgba(0,0,0,0.07);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,0.12);
+  --radius: 20px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: var(--bg); color: var(--text); overflow-x: hidden; line-height: 1.6; }
+
+/* ─── NAV ─── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(253,248,240,0.92); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 32px;
+}
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo img { width: 34px; height: 34px; object-fit: contain; }
+.logo-text { font-family: var(--font-head); font-weight: 700; font-size: 17px; color: var(--text); }
+.logo-text span { color: var(--brand); }
+.nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+.nav-links a { text-decoration: none; font-size: 14px; font-weight: 500; color: var(--muted); transition: color 0.2s; }
+.nav-links a:hover, .nav-links a.active { color: var(--text); }
+.nav-cta {
+  background: var(--brand); color: #fff !important;
+  padding: 9px 20px; border-radius: 50px;
+  font-weight: 600 !important; font-size: 13px !important;
+  transition: background 0.2s !important;
+}
+.nav-cta:hover { background: #2a5bd0 !important; }
+.nav-mobile-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+.nav-mobile-toggle span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; }
+.nav-mobile-menu { display: none; flex-direction: column; gap: 0; background: rgba(253,248,240,0.98); border-top: 1px solid var(--border); padding: 8px 24px 20px; }
+.nav-mobile-menu.open { display: flex; }
+.nav-mobile-menu a { text-decoration: none; font-size: 16px; font-weight: 500; color: var(--muted); padding: 12px 0; border-bottom: 1px solid var(--border); }
+.nav-mobile-menu a:last-child { border-bottom: none; }
+.nav-mobile-menu .nav-cta-mob { margin-top: 12px; text-align: center; background: var(--brand); color: #fff !important; padding: 13px; border-radius: 50px; font-weight: 700; font-size: 15px; }
+
+/* ─── HERO ─── */
+.about-hero {
+  background: var(--dark);
+  padding: 100px 32px 80px;
+  position: relative; overflow: hidden;
+}
+.about-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 80% 50%, rgba(232,85,40,0.12) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 60% at 10% 80%, rgba(58,107,224,0.14) 0%, transparent 55%);
+}
+/* grid lines */
+.about-hero::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-inner {
+  max-width: 1200px; margin: 0 auto; position: relative; z-index: 1;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 700; letter-spacing: 1.2px;
+  text-transform: uppercase; color: var(--amber);
+  margin-bottom: 24px;
+}
+.hero-tag::before { content:''; width:16px; height:2px; background:var(--amber); border-radius:1px; }
+.hero-title {
+  font-family: var(--font-head);
+  font-size: clamp(36px, 5.5vw, 72px);
+  font-weight: 800; line-height: 1.05;
+  letter-spacing: -2px; color: #fff;
+  max-width: 800px; margin-bottom: 28px;
+}
+.hero-title .grad {
+  background: linear-gradient(90deg, var(--heat), var(--amber));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.hero-sub {
+  font-size: 18px; color: rgba(255,255,255,0.6);
+  max-width: 600px; line-height: 1.7; margin-bottom: 48px;
+}
+.hero-pills { display: flex; gap: 12px; flex-wrap: wrap; }
+.pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.7); font-size: 13px; font-weight: 500;
+  padding: 8px 16px; border-radius: 50px;
+}
+.pill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); flex-shrink:0; }
+
+/* ─── SECTION BASE ─── */
+.section { padding: 88px 32px; }
+.container { max-width: 1200px; margin: 0 auto; }
+.section-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 700; letter-spacing: 1.2px;
+  text-transform: uppercase; color: var(--brand); margin-bottom: 16px;
+}
+.section-tag::before { content:''; width:16px; height:2px; background:var(--brand); border-radius:1px; }
+.section-title {
+  font-family: var(--font-head); font-size: clamp(28px,3.5vw,44px);
+  font-weight: 700; letter-spacing: -1px; line-height: 1.15;
+  color: var(--text); margin-bottom: 16px;
+}
+.section-sub { font-size: 17px; color: var(--muted); max-width: 540px; line-height: 1.65; }
+
+/* ─── STORY ─── */
+#story { background: var(--bg); }
+.story-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+  margin-top: 56px; align-items: start;
+}
+.story-text p { font-size: 16px; color: var(--muted); line-height: 1.8; margin-bottom: 20px; }
+.story-text p strong { color: var(--text); font-weight: 700; }
+.story-pull {
+  font-family: var(--font-head); font-size: 22px; font-weight: 700;
+  color: var(--text); line-height: 1.35; letter-spacing: -0.5px;
+  border-left: 3px solid var(--amber); padding-left: 20px;
+  margin: 32px 0;
+}
+.story-visual {
+  background: var(--dark); border-radius: var(--radius);
+  padding: 32px; position: relative; overflow: hidden;
+}
+.story-visual::before {
+  content:''; position:absolute; inset:0;
+  background: radial-gradient(ellipse 70% 60% at 80% 20%, rgba(232,160,42,0.15), transparent 60%);
+}
+.timeline { position: relative; z-index: 1; }
+.tl-item { display: flex; gap: 16px; margin-bottom: 28px; align-items: flex-start; }
+.tl-item:last-child { margin-bottom: 0; }
+.tl-dot {
+  width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+  background: rgba(232,160,42,0.15); border: 1px solid rgba(232,160,42,0.3);
+  display: flex; align-items: center; justify-content: center; font-size: 16px;
+}
+.tl-label { font-size: 11px; font-weight: 700; color: var(--amber); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 3px; }
+.tl-text { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.5; }
+.tl-text strong { color: #fff; }
+
+/* ─── STATS ─── */
+#stats { background: var(--dark); }
+#stats .section-tag { color: var(--amber); }
+#stats .section-tag::before { background: var(--amber); }
+#stats .section-title { color: #fff; }
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 2px;
+  margin-top: 56px; border-radius: var(--radius); overflow: hidden;
+  background: rgba(255,255,255,0.06);
+}
+.stat-card {
+  background: rgba(255,255,255,0.03); padding: 36px 28px;
+  transition: background 0.2s;
+}
+.stat-card:hover { background: rgba(255,255,255,0.06); }
+.stat-num {
+  font-family: var(--font-head); font-size: 48px; font-weight: 800;
+  line-height: 1; letter-spacing: -2px; margin-bottom: 8px;
+  background: linear-gradient(135deg, var(--heat), var(--amber));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.stat-label { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.5; }
+.stat-icon { font-size: 24px; margin-bottom: 16px; }
+
+/* ─── MISSION & VALUES ─── */
+#mission { background: var(--bg); }
+.mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 56px; align-items: start; }
+.mission-statement {
+  font-family: var(--font-head); font-size: clamp(22px,2.5vw,30px);
+  font-weight: 700; line-height: 1.3; letter-spacing: -0.5px;
+  color: var(--text); margin-bottom: 28px;
+}
+.mission-statement span { color: var(--heat); }
+.values-list { display: flex; flex-direction: column; gap: 16px; }
+.value-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 20px 22px;
+  display: flex; gap: 16px; align-items: flex-start;
+  box-shadow: var(--shadow); transition: transform 0.2s, box-shadow 0.2s;
+}
+.value-card:hover { transform: translateX(4px); box-shadow: var(--shadow-lg); }
+.value-icon {
+  width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+  background: var(--amber-light); display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.value-title { font-family: var(--font-head); font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+.value-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+/* ─── TEAM ─── */
+#team { background: #fff; }
+.team-intro { max-width: 600px; margin-bottom: 56px; }
+.team-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
+.agent-card {
+  background: var(--dark); border-radius: var(--radius);
+  padding: 28px 22px; position: relative; overflow: hidden;
+  transition: transform 0.2s;
+}
+.agent-card:hover { transform: translateY(-4px); }
+.agent-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(232,160,42,0.1), transparent 65%);
+}
+.agent-avatar {
+  width: 64px; height: 64px; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; margin-bottom: 20px; position: relative; z-index: 1;
+}
+.agent-role-tag {
+  font-size: 10px; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--amber);
+  margin-bottom: 8px; position: relative; z-index: 1;
+}
+.agent-name {
+  font-family: var(--font-head); font-size: 18px; font-weight: 700;
+  color: #fff; margin-bottom: 10px; position: relative; z-index: 1;
+}
+.agent-desc { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.6; position: relative; z-index: 1; }
+.agent-badge {
+  display: inline-flex; align-items: center; gap: 5px; margin-top: 14px;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.4); font-size: 11px; font-weight: 600;
+  padding: 4px 10px; border-radius: 6px; position: relative; z-index: 1;
+}
+.agent-badge::before { content:''; width:5px; height:5px; border-radius:50%; background:#4ade80; animation: pulse 1.5s infinite; }
+@keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.3} }
+
+/* ─── FUTURE ─── */
+#future { background: var(--bg); }
+.future-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 56px; }
+.future-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px;
+  box-shadow: var(--shadow); transition: transform 0.2s, box-shadow 0.2s;
+}
+.future-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.future-icon { font-size: 28px; margin-bottom: 16px; }
+.future-title { font-family: var(--font-head); font-size: 18px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+.future-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }
+.future-tag { display: inline-block; margin-top: 14px; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 6px; background: var(--amber-light); color: #b87820; letter-spacing: 0.3px; }
+
+/* ─── JOIN CTA ─── */
+#join {
+  background: var(--dark); padding: 80px 32px; text-align: center; position: relative; overflow: hidden;
+}
+#join::before {
+  content:''; position:absolute; inset:0;
+  background: radial-gradient(ellipse 60% 80% at 50% 100%, rgba(58,107,224,0.18), transparent 60%);
+}
+.join-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+.join-title { font-family: var(--font-head); font-size: clamp(28px,3.5vw,44px); font-weight: 800; color: #fff; letter-spacing: -1px; margin-bottom: 16px; }
+.join-sub { font-size: 17px; color: rgba(255,255,255,0.55); margin-bottom: 36px; line-height: 1.65; }
+.join-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: linear-gradient(135deg, var(--heat), var(--amber));
+  color: #fff; font-weight: 700; font-size: 15px;
+  padding: 13px 28px; border-radius: 50px; text-decoration: none;
+  box-shadow: 0 4px 16px rgba(232,85,40,0.35);
+  transition: transform 0.2s, box-shadow 0.2s; font-family: var(--font-body);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,85,40,0.45); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: rgba(255,255,255,0.7);
+  font-weight: 500; font-size: 15px;
+  padding: 13px 24px; border-radius: 50px;
+  text-decoration: none; border: 1px solid rgba(255,255,255,0.2);
+  transition: background 0.2s, color 0.2s; font-family: var(--font-body);
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.08); color: #fff; }
+
+/* ─── FOOTER ─── */
+footer { background: #0c0a07; padding: 40px 32px 24px; }
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 24px; margin-bottom: 20px;
+}
+.footer-links-row { display: flex; gap: 24px; flex-wrap: wrap; }
+.footer-links-row a { text-decoration: none; font-size: 13px; color: rgba(255,255,255,0.35); transition: color 0.15s; }
+.footer-links-row a:hover { color: rgba(255,255,255,0.75); }
+.footer-bottom { max-width: 1200px; margin: 0 auto; font-size: 12px; color: rgba(255,255,255,0.2); }
+
+/* ─── SCROLL REVEAL ─── */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .nav-mobile-toggle { display: flex; }
+  .story-grid, .mission-grid { grid-template-columns: 1fr; gap: 36px; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .team-grid { grid-template-columns: 1fr 1fr; }
+  .future-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .about-hero { padding: 80px 20px 60px; }
+  .section { padding: 60px 20px; }
+  .nav-inner { padding: 14px 20px; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .team-grid { grid-template-columns: 1fr; }
+  .future-grid { grid-template-columns: 1fr; }
+  .hero-title { letter-spacing: -1.5px; }
+  .stat-num { font-size: 36px; }
+  #join { padding: 60px 20px; }
+  footer { padding: 32px 20px 20px; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <img src="uploads/logo-1776935520931.png" alt="Heatshield AI" />
+      <span class="logo-text">Heatshield<span> AI</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#how">How it Works</a></li>
+      <li><a href="index.html#plans">Plans</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+      <li><a href="get-a-quote.html" class="nav-cta">Get a Quote</a></li>
+    </ul>
+    <button class="nav-mobile-toggle" id="nav-toggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-mobile-menu" id="nav-mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="index.html#how">How it Works</a>
+    <a href="index.html#plans">Plans</a>
+    <a href="about.html">About</a>
+    <a href="index.html#faq">FAQ</a>
+    <a href="get-a-quote.html" class="nav-cta-mob">Get a Quote →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="about-hero">
+  <div class="hero-inner">
+    <div class="hero-tag">About Heatshield AI</div>
+    <h1 class="hero-title">Insurance built for a <span class="grad">hotter world.</span></h1>
+    <p class="hero-sub">We didn't set out to build another insurance company. We set out to fix one — using AI, real-time data, and a zero-friction model that actually works when the heat is on.</p>
+    <div class="hero-pills">
+      <div class="pill"><div class="pill-dot"></div>Founded 2026</div>
+      <div class="pill"><div class="pill-dot"></div>AI-native from day one</div>
+      <div class="pill"><div class="pill-dot"></div>Singapore-first</div>
+      <div class="pill"><div class="pill-dot"></div>100% automated underwriting</div>
+      <div class="pill"><div class="pill-dot"></div>MAS-regulated</div>
+    </div>
+  </div>
+</div>
+
+<!-- OUR STORY -->
+<section class="section" id="story">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">Our Story</div>
+      <h2 class="section-title">Built to close the climate protection gap</h2>
+    </div>
+    <div class="story-grid reveal" style="transition-delay:0.1s">
+      <div class="story-text">
+        <p>Extreme heat events are becoming <strong>more frequent, more intense, and more costly</strong> — yet most people and businesses have no financial protection against them.</p>
+        <p>Traditional insurance was never designed for this. Underwriting is slow, claims are manual, and products lag years behind the risks they're meant to cover. By the time a conventional insurer builds a heat product, the climate has moved on.</p>
+        <div class="story-pull">"We built Heatshield AI to close the gap between climate risk and financial protection — in real time."</div>
+        <p>Starting with Singapore — one of the world's most heat-exposed cities — we built a fully AI-native insurance model. <strong>Underwriting, pricing, claims, and customer support are all automated</strong>, enabling us to launch new products in days, not years, and pay out in hours, not weeks.</p>
+        <p>Heat index protection is just the beginning. Our platform is designed to scale across any environmental trigger: rainfall, air quality, UV index, and beyond.</p>
+      </div>
+      <div class="story-visual">
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot">🌏</div>
+            <div>
+              <div class="tl-label">The Problem</div>
+              <div class="tl-text"><strong>Singapore's average temperature</strong> has risen 0.25°C per decade. Extreme heat days are now 3× more frequent than in 1980.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">💡</div>
+            <div>
+              <div class="tl-label">The Insight</div>
+              <div class="tl-text"><strong>Parametric insurance</strong> — triggered by data, not claims — is the only model fast enough to match climate risk in real time.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">🤖</div>
+            <div>
+              <div class="tl-label">The Build · 2026</div>
+              <div class="tl-text"><strong>Heatshield AI launches</strong> — the first fully AI-native parametric heat insurance product in Singapore. Quote to cover in under 10 seconds.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">🚀</div>
+            <div>
+              <div class="tl-label">What's Next</div>
+              <div class="tl-text"><strong>Expanding to rainfall, floods, air quality</strong> and other climate triggers — across Southeast Asia.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="section" id="stats" style="padding-top:0;padding-bottom:0">
+  <div class="container">
+    <div class="stats-grid reveal">
+      <div class="stat-card">
+        <div class="stat-icon">⚡</div>
+        <div class="stat-num">&lt;10s</div>
+        <div class="stat-label">Quote generation time — from form to coverage</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🤖</div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">AI-driven underwriting, claims &amp; payouts</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🌡️</div>
+        <div class="stat-num">24hr</div>
+        <div class="stat-label">Maximum payout delivery time after trigger</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🌏</div>
+        <div class="stat-num">18+</div>
+        <div class="stat-label">NEA weather stations monitored across Singapore</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION & VALUES -->
+<section class="section" id="mission">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">Mission &amp; Values</div>
+      <h2 class="section-title">Why we exist — and how we operate</h2>
+    </div>
+    <div class="mission-grid reveal" style="transition-delay:0.1s">
+      <div>
+        <div class="mission-statement">
+          To make climate protection <span>instant</span>, intelligent, and accessible — through AI-powered insurance.
+        </div>
+        <p style="font-size:16px;color:var(--muted);line-height:1.75">We believe the future of insurance isn't slower, more complex, or more bureaucratic. It's faster, smarter, and invisible — working in the background so you never have to think about it.</p>
+        <p style="font-size:16px;color:var(--muted);line-height:1.75;margin-top:16px">Climate risk is accelerating. Our model is built to accelerate with it.</p>
+      </div>
+      <div class="values-list">
+        <div class="value-card">
+          <div class="value-icon">⚡</div>
+          <div>
+            <div class="value-title">Speed over friction</div>
+            <div class="value-desc">Insurance should be instant, not delayed. We've eliminated every step that doesn't serve the customer.</div>
+          </div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🔍</div>
+          <div>
+            <div class="value-title">Transparency by design</div>
+            <div class="value-desc">Clear triggers. Clear payouts. No fine print, no disputes — just verifiable data that everyone can see.</div>
+          </div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">📊</div>
+          <div>
+            <div class="value-title">Data-first decisions</div>
+            <div class="value-desc">Every underwriting and claims decision is powered by real-time environmental signals, not human guesswork.</div>
+          </div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🌍</div>
+          <div>
+            <div class="value-title">Accessibility for all</div>
+            <div class="value-desc">Simple products anyone can understand. No agents, no jargon, no exclusions buried on page 47.</div>
+          </div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🤖</div>
+          <div>
+            <div class="value-title">AI as the backbone</div>
+            <div class="value-desc">From underwriting to claims to support — AI automates the full insurance value chain so we can focus on building better products.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE TEAM -->
+<section class="section" id="team">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">The Team</div>
+      <h2 class="section-title">Meet the AI agents running Heatshield</h2>
+      <p class="section-sub" style="margin-bottom:0">Heatshield AI is built on a team of specialised AI operating units — each owning a critical part of the insurance value chain, running 24/7.</p>
+    </div>
+    <div class="team-grid reveal" style="margin-top:48px;transition-delay:0.1s">
+      <div class="agent-card">
+        <div class="agent-avatar" style="background:rgba(58,107,224,0.15);border:1px solid rgba(58,107,224,0.3)">🧠</div>
+        <div class="agent-role-tag">Underwriting</div>
+        <div class="agent-name">UnderwriteAI</div>
+        <div class="agent-desc">Automated risk assessment and real-time pricing. Evaluates location, trigger thresholds, and coverage amounts in milliseconds — no actuary required.</div>
+        <div class="agent-badge">Always online</div>
+      </div>
+      <div class="agent-card">
+        <div class="agent-avatar" style="background:rgba(232,160,42,0.15);border:1px solid rgba(232,160,42,0.3)">🌡️</div>
+        <div class="agent-role-tag">Weather Intelligence</div>
+        <div class="agent-name">ClimateSense AI</div>
+        <div class="agent-desc">Ingests and models real-time temperature data from 18+ NEA weather stations across Singapore. Detects trigger events the moment they occur.</div>
+        <div class="agent-badge">Always online</div>
+      </div>
+      <div class="agent-card">
+        <div class="agent-avatar" style="background:rgba(232,85,40,0.15);border:1px solid rgba(232,85,40,0.3)">💸</div>
+        <div class="agent-role-tag">Claims &amp; Payouts</div>
+        <div class="agent-name">ClaimsBot</div>
+        <div class="agent-desc">Instant claims validation and payout processing. When ClimateSense triggers, ClaimsBot verifies and queues your PayNow transfer — zero human touchpoints.</div>
+        <div class="agent-badge">Always online</div>
+      </div>
+      <div class="agent-card">
+        <div class="agent-avatar" style="background:rgba(74,222,128,0.12);border:1px solid rgba(74,222,128,0.25)">💬</div>
+        <div class="agent-role-tag">Customer Experience</div>
+        <div class="agent-name">CustomerGPT</div>
+        <div class="agent-desc">Conversational AI for onboarding, support, and plan management. Handles everything from quote questions to policy changes — in plain English, 24/7.</div>
+        <div class="agent-badge">Always online</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUTURE PRODUCTS -->
+<section class="section" id="future" style="background:var(--bg)">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">What's Next</div>
+      <h2 class="section-title">Heat is just the start</h2>
+      <p class="section-sub">Our AI platform is built to cover any parametric climate trigger. Here's what's on the roadmap.</p>
+    </div>
+    <div class="future-grid reveal" style="margin-top:48px;transition-delay:0.1s">
+      <div class="future-card">
+        <div class="future-icon">🌧️</div>
+        <div class="future-title">Rainfall Insurance</div>
+        <div class="future-desc">Automatic payouts when daily rainfall exceeds thresholds — protecting outdoor events, hawker stalls, and construction projects.</div>
+        <div class="future-tag">In Development</div>
+      </div>
+      <div class="future-card">
+        <div class="future-icon">😷</div>
+        <div class="future-title">Air Quality (PSI) Cover</div>
+        <div class="future-desc">Trigger-based payouts when PSI exceeds hazardous levels — covering lost income for outdoor workers and businesses during haze events.</div>
+        <div class="future-tag">Coming 2027</div>
+      </div>
+      <div class="future-card">
+        <div class="future-icon">🌊</div>
+        <div class="future-title">Flash Flood Protection</div>
+        <div class="future-desc">Real-time flood detection using PUB drainage data and rainfall sensors. Automatic payouts for affected postcodes within hours.</div>
+        <div class="future-tag">Coming 2027</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN CTA -->
+<section id="join">
+  <div class="join-inner">
+    <h2 class="join-title">Ready to experience AI-native insurance?</h2>
+    <p class="join-sub">Get covered in under 2 minutes. No paperwork, no agents, no waiting. Just instant, intelligent protection.</p>
+    <div class="join-actions">
+      <a href="get-a-quote.html" class="btn-primary">Get a Quote →</a>
+      <a href="mailto:hello@heatshield.sg" class="btn-ghost">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <a href="index.html" class="logo">
+      <img src="uploads/logo-1776935520931.png" alt="Heatshield AI" style="width:28px;height:28px;object-fit:contain" />
+      <span class="logo-text" style="color:#fff">Heatshield<span style="color:var(--brand)"> AI</span></span>
+    </a>
+    <div class="footer-links-row">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="get-a-quote.html">Get a Quote</a>
+      <a href="mailto:hello@heatshield.sg">hello@heatshield.sg</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Heatshield AI Pte. Ltd. · MAS-regulated · Singapore</div>
+</footer>
+
+<script>
+// Mobile nav
+const navToggle = document.getElementById('nav-toggle');
+const navMenu = document.getElementById('nav-mobile-menu');
+navToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
+navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navMenu.classList.remove('open')));
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Blog — Heatshield AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #fdf8f0;
+  --dark: #110f0a;
+  --dark2: #1a1610;
+  --brand: #3a6be0;
+  --brand-light: #6b96f5;
+  --heat: #e85528;
+  --amber: #e8a02a;
+  --amber-light: #fce8c0;
+  --text: #1a1710;
+  --muted: #7a7060;
+  --border: #e8e0d0;
+  --card: #ffffff;
+  --font-head: 'Space Grotesk', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --shadow: 0 4px 24px rgba(0,0,0,0.07);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,0.11);
+  --radius: 20px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: var(--bg); color: var(--text); overflow-x: hidden; line-height: 1.6; }
+
+/* ─── NAV ─── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(253,248,240,0.92); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 32px;
+}
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo img { width: 34px; height: 34px; object-fit: contain; }
+.logo-text { font-family: var(--font-head); font-weight: 700; font-size: 17px; color: var(--text); }
+.logo-text span { color: var(--brand); }
+.nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+.nav-links a { text-decoration: none; font-size: 14px; font-weight: 500; color: var(--muted); transition: color 0.2s; }
+.nav-links a:hover { color: var(--text); }
+.nav-links a.active { color: var(--text); font-weight: 600; }
+.nav-cta { background: var(--brand); color: #fff !important; padding: 9px 20px; border-radius: 50px; font-weight: 600 !important; font-size: 13px !important; transition: background 0.2s !important; }
+.nav-cta:hover { background: #2a5bd0 !important; }
+.nav-mobile-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+.nav-mobile-toggle span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; }
+.nav-mobile-menu { display: none; flex-direction: column; background: rgba(253,248,240,0.98); border-top: 1px solid var(--border); padding: 8px 24px 20px; }
+.nav-mobile-menu.open { display: flex; }
+.nav-mobile-menu a { text-decoration: none; font-size: 16px; font-weight: 500; color: var(--muted); padding: 12px 0; border-bottom: 1px solid var(--border); }
+.nav-mobile-menu a:last-child { border-bottom: none; }
+.nav-mobile-menu .nav-cta-mob { margin-top: 12px; text-align: center; background: var(--brand); color: #fff !important; padding: 13px; border-radius: 50px; font-weight: 700; }
+
+/* ─── HERO ─── */
+.blog-hero {
+  background: var(--dark); padding: 80px 32px 72px;
+  position: relative; overflow: hidden;
+}
+.blog-hero::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 55% 70% at 90% 50%, rgba(58,107,224,0.14), transparent 65%),
+    radial-gradient(ellipse 40% 50% at 5% 80%, rgba(232,85,40,0.1), transparent 55%);
+}
+.blog-hero::after {
+  content: ''; position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.blog-hero-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 700; letter-spacing: 1.2px;
+  text-transform: uppercase; color: var(--amber); margin-bottom: 20px;
+}
+.hero-tag::before { content:''; width:16px; height:2px; background:var(--amber); border-radius:1px; }
+.blog-hero-title {
+  font-family: var(--font-head); font-size: clamp(34px,5vw,60px);
+  font-weight: 800; color: #fff; letter-spacing: -2px; line-height: 1.08;
+  margin-bottom: 18px; max-width: 680px;
+}
+.blog-hero-title span {
+  background: linear-gradient(90deg, var(--heat), var(--amber));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.blog-hero-sub { font-size: 17px; color: rgba(255,255,255,0.55); max-width: 520px; line-height: 1.7; }
+
+/* ─── BLOG MAIN ─── */
+.blog-wrap { max-width: 1200px; margin: 0 auto; padding: 64px 32px 80px; }
+
+/* Featured post */
+.featured-post {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+  border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow-lg); margin-bottom: 56px;
+  background: var(--card); border: 1px solid var(--border);
+  cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+}
+.featured-post:hover { transform: translateY(-4px); box-shadow: 0 24px 56px rgba(0,0,0,0.14); }
+.featured-img {
+  min-height: 360px; position: relative; overflow: hidden;
+}
+.featured-img-bg {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 80px;
+}
+.featured-content { padding: 44px 40px; display: flex; flex-direction: column; justify-content: center; }
+.post-category {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; margin-bottom: 16px;
+  padding: 4px 12px; border-radius: 50px;
+}
+.cat-ai { background: rgba(58,107,224,0.1); color: var(--brand); }
+.cat-parametric { background: rgba(232,160,42,0.12); color: #b87820; }
+.cat-climate { background: rgba(232,85,40,0.1); color: var(--heat); }
+.post-title {
+  font-family: var(--font-head); font-size: clamp(22px,2.5vw,30px);
+  font-weight: 700; letter-spacing: -0.5px; line-height: 1.2;
+  color: var(--text); margin-bottom: 14px;
+}
+.post-excerpt { font-size: 15px; color: var(--muted); line-height: 1.7; margin-bottom: 24px; }
+.post-meta { display: flex; align-items: center; gap: 16px; font-size: 13px; color: var(--muted); }
+.post-author { display: flex; align-items: center; gap: 8px; }
+.author-avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; color: #fff; flex-shrink: 0;
+}
+.post-readmore {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 14px; font-weight: 700; color: var(--brand);
+  text-decoration: none; margin-top: 4px;
+  transition: gap 0.2s;
+}
+.post-readmore:hover { gap: 10px; }
+
+/* Grid posts */
+.section-label {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 12px; font-weight: 700; letter-spacing: 1.2px;
+  text-transform: uppercase; color: var(--muted);
+  margin-bottom: 28px;
+}
+.section-label::after { content:''; flex:1; height:1px; background:var(--border); }
+
+.posts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+.post-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow); cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex; flex-direction: column;
+}
+.post-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.post-card-img {
+  height: 180px; position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center; font-size: 52px;
+}
+.post-card-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+.post-card-title {
+  font-family: var(--font-head); font-size: 18px; font-weight: 700;
+  letter-spacing: -0.3px; line-height: 1.25; color: var(--text);
+  margin-bottom: 10px; margin-top: 10px;
+}
+.post-card-excerpt { font-size: 14px; color: var(--muted); line-height: 1.65; flex: 1; margin-bottom: 18px; }
+.post-card-meta { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.read-time { display: flex; align-items: center; gap: 4px; }
+
+/* ─── ARTICLE MODAL / OVERLAY ─── */
+.article-overlay {
+  display: none; position: fixed; inset: 0; z-index: 200;
+  background: rgba(17,15,10,0.7); backdrop-filter: blur(6px);
+  overflow-y: auto; padding: 40px 20px;
+  animation: fadeIn 0.2s ease;
+}
+.article-overlay.open { display: flex; align-items: flex-start; justify-content: center; }
+@keyframes fadeIn { from{opacity:0}to{opacity:1} }
+.article-inner {
+  background: var(--card); border-radius: 24px; max-width: 720px; width: 100%;
+  padding: 48px; position: relative; box-shadow: 0 24px 64px rgba(0,0,0,0.25);
+  animation: slideUp 0.3s ease;
+}
+@keyframes slideUp { from{transform:translateY(24px);opacity:0}to{transform:translateY(0);opacity:1} }
+.article-close {
+  position: absolute; top: 20px; right: 20px;
+  width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--border);
+  background: var(--bg); cursor: pointer; font-size: 18px; color: var(--muted);
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s;
+}
+.article-close:hover { background: var(--border); }
+.article-hero-img { width: 100%; height: 200px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 72px; margin-bottom: 28px; }
+.article-category { margin-bottom: 12px; }
+.article-title { font-family: var(--font-head); font-size: clamp(24px,3vw,34px); font-weight: 800; letter-spacing: -1px; line-height: 1.15; color: var(--text); margin-bottom: 16px; }
+.article-meta { display: flex; align-items: center; gap: 16px; font-size: 13px; color: var(--muted); margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+.article-body { font-size: 16px; color: var(--muted); line-height: 1.8; }
+.article-body h3 { font-family: var(--font-head); font-size: 20px; font-weight: 700; color: var(--text); margin: 28px 0 10px; }
+.article-body p { margin-bottom: 18px; }
+.article-body strong { color: var(--text); font-weight: 700; }
+.article-body .pull-quote {
+  border-left: 3px solid var(--amber); padding-left: 20px;
+  font-size: 18px; color: var(--text); font-style: italic;
+  margin: 28px 0; line-height: 1.5;
+}
+
+/* ─── NEWSLETTER ─── */
+.newsletter-bar {
+  background: var(--dark); border-radius: var(--radius);
+  padding: 40px 40px; margin-top: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 32px; flex-wrap: wrap; position: relative; overflow: hidden;
+}
+.newsletter-bar::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 50% 80% at 100% 50%, rgba(232,160,42,0.1), transparent 65%);
+}
+.newsletter-text { position: relative; z-index: 1; }
+.newsletter-title { font-family: var(--font-head); font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+.newsletter-sub { font-size: 14px; color: rgba(255,255,255,0.45); }
+.newsletter-form { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
+.newsletter-input {
+  padding: 12px 18px; border-radius: 50px; border: 1.5px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.07); color: #fff; font-size: 14px;
+  font-family: var(--font-body); outline: none; width: 240px;
+  transition: border-color 0.2s;
+}
+.newsletter-input::placeholder { color: rgba(255,255,255,0.3); }
+.newsletter-input:focus { border-color: var(--amber); }
+.newsletter-btn {
+  padding: 12px 22px; border-radius: 50px;
+  background: linear-gradient(135deg, var(--heat), var(--amber));
+  color: #fff; font-weight: 700; font-size: 14px; border: none;
+  cursor: pointer; font-family: var(--font-body);
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 12px rgba(232,85,40,0.3);
+}
+.newsletter-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(232,85,40,0.4); }
+
+/* ─── FOOTER ─── */
+footer { background: var(--dark); padding: 40px 32px 24px; margin-top: 0; }
+.footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 24px; margin-bottom: 20px; }
+.footer-links-row { display: flex; gap: 24px; flex-wrap: wrap; }
+.footer-links-row a { text-decoration: none; font-size: 13px; color: rgba(255,255,255,0.35); transition: color 0.15s; }
+.footer-links-row a:hover { color: rgba(255,255,255,0.75); }
+.footer-bottom { max-width: 1200px; margin: 0 auto; font-size: 12px; color: rgba(255,255,255,0.2); }
+
+/* ─── REVEAL ─── */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .nav-mobile-toggle { display: flex; }
+  .featured-post { grid-template-columns: 1fr; }
+  .featured-img { min-height: 220px; }
+  .posts-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .blog-hero { padding: 64px 20px 56px; }
+  .blog-wrap { padding: 40px 20px 60px; }
+  .nav-inner { padding: 14px 20px; }
+  .posts-grid { grid-template-columns: 1fr; }
+  .featured-content { padding: 28px 24px; }
+  .newsletter-bar { padding: 28px 24px; }
+  .newsletter-input { width: 100%; }
+  .article-inner { padding: 32px 24px; }
+  footer { padding: 32px 20px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <img src="uploads/logo-1776935520931.png" alt="Heatshield AI" />
+      <span class="logo-text">Heatshield<span> AI</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#how">How it Works</a></li>
+      <li><a href="index.html#plans">Plans</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="blog.html" class="active">Blog</a></li>
+      <li><a href="get-a-quote.html" class="nav-cta">Get a Quote</a></li>
+    </ul>
+    <button class="nav-mobile-toggle" id="nav-toggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-mobile-menu" id="nav-mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="index.html#how">How it Works</a>
+    <a href="index.html#plans">Plans</a>
+    <a href="about.html">About</a>
+    <a href="blog.html">Blog</a>
+    <a href="get-a-quote.html" class="nav-cta-mob">Get a Quote →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="blog-hero">
+  <div class="blog-hero-inner">
+    <div class="hero-tag">Insights &amp; Ideas</div>
+    <h1 class="blog-hero-title">Thinking about<br/><span>climate, AI, and insurance.</span></h1>
+    <p class="blog-hero-sub">Deep dives into parametric insurance, AI-driven underwriting, and the future of climate risk protection in Singapore and beyond.</p>
+  </div>
+</div>
+
+<!-- BLOG CONTENT -->
+<div class="blog-wrap">
+
+  <!-- Featured post -->
+  <div class="featured-post reveal" onclick="openArticle(0)">
+    <div class="featured-img">
+      <div class="featured-img-bg" style="background:linear-gradient(135deg,#0f172a,#1e3a5f)">🤖</div>
+    </div>
+    <div class="featured-content">
+      <span class="post-category cat-ai">AI in Insurance</span>
+      <h2 class="post-title">Why AI is the Only Way to Build Insurance Fast Enough for Climate Change</h2>
+      <p class="post-excerpt">Traditional insurance products take 18–36 months to design, underwrite and launch. Climate risk is evolving in 18 weeks. The maths don't work — unless you replace the human bottleneck with AI.</p>
+      <div class="post-meta">
+        <div class="post-author">
+          <div class="author-avatar" style="background:linear-gradient(135deg,var(--brand),var(--brand-light))">U</div>
+          <div><div style="font-weight:600;color:var(--text);font-size:13px">UnderwriteAI</div><div>Apr 18, 2026 · 7 min read</div></div>
+        </div>
+      </div>
+      <a class="post-readmore" href="javascript:void(0)" onclick="event.stopPropagation();openArticle(0)">Read article →</a>
+    </div>
+  </div>
+
+  <!-- Grid posts -->
+  <div class="section-label reveal" style="transition-delay:0.05s">More Articles</div>
+  <div class="posts-grid">
+
+    <div class="post-card reveal" style="transition-delay:0.1s" onclick="openArticle(1)">
+      <div class="post-card-img" style="background:linear-gradient(135deg,#1a1230,#3b1f6b)">⚡</div>
+      <div class="post-card-body">
+        <span class="post-category cat-parametric">Parametric Insurance</span>
+        <div class="post-card-title">What Is Parametric Insurance — and Why Does It Matter Now?</div>
+        <div class="post-card-excerpt">Forget claims. Forget adjusters. Parametric insurance pays when a measurable event happens — automatically. Here's how it works and why it's the future.</div>
+        <div class="post-card-meta">
+          <div class="post-author" style="gap:6px">
+            <div class="author-avatar" style="width:24px;height:24px;font-size:11px;background:linear-gradient(135deg,var(--heat),var(--amber))">C</div>
+            <span>ClimateSense AI</span>
+          </div>
+          <div class="read-time">⏱ 5 min</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-card reveal" style="transition-delay:0.18s" onclick="openArticle(2)">
+      <div class="post-card-img" style="background:linear-gradient(135deg,#0a1f0a,#1a4a1a)">🌡️</div>
+      <div class="post-card-body">
+        <span class="post-category cat-climate">Climate Risk</span>
+        <div class="post-card-title">Singapore's Heat Is Getting Worse. Here's What the Data Says.</div>
+        <div class="post-card-excerpt">Mean temperatures in Singapore have risen by 0.25°C per decade since 1948. Extreme heat days are now three times more frequent. We broke down the NEA numbers.</div>
+        <div class="post-card-meta">
+          <div class="post-author" style="gap:6px">
+            <div class="author-avatar" style="width:24px;height:24px;font-size:11px;background:linear-gradient(135deg,var(--heat),#c84820)">C</div>
+            <span>ClimateSense AI</span>
+          </div>
+          <div class="read-time">⏱ 6 min</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-card reveal" style="transition-delay:0.26s" onclick="openArticle(3)">
+      <div class="post-card-img" style="background:linear-gradient(135deg,#1a0a0a,#4a1a0a)">💸</div>
+      <div class="post-card-body">
+        <span class="post-category cat-ai">AI in Insurance</span>
+        <div class="post-card-title">From Application to Payout in Under 24 Hours: How ClaimsBot Works</div>
+        <div class="post-card-excerpt">A human claims team takes 3–6 weeks to validate a weather claim. Our ClaimsBot does it in milliseconds. Here's the architecture behind zero-touch claims processing.</div>
+        <div class="post-card-meta">
+          <div class="post-author" style="gap:6px">
+            <div class="author-avatar" style="width:24px;height:24px;font-size:11px;background:linear-gradient(135deg,#16a34a,#22c55e)">C</div>
+            <span>ClaimsBot</span>
+          </div>
+          <div class="read-time">⏱ 8 min</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Newsletter -->
+  <div class="newsletter-bar reveal" style="transition-delay:0.1s">
+    <div class="newsletter-text">
+      <div class="newsletter-title">Stay ahead of the heat</div>
+      <div class="newsletter-sub">Climate insights and product updates, delivered monthly. No spam.</div>
+    </div>
+    <div class="newsletter-form">
+      <input type="email" class="newsletter-input" placeholder="your@email.com" id="nl-email" />
+      <button class="newsletter-btn" onclick="subscribeNewsletter()">Subscribe →</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ARTICLE MODAL -->
+<div class="article-overlay" id="article-overlay" onclick="closeArticle(event)">
+  <div class="article-inner" id="article-inner">
+    <button class="article-close" onclick="closeArticleBtn()">✕</button>
+    <div id="article-content"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <a href="index.html" class="logo">
+      <img src="uploads/logo-1776935520931.png" alt="Heatshield AI" style="width:28px;height:28px;object-fit:contain" />
+      <span class="logo-text" style="color:#fff">Heatshield<span style="color:var(--brand)"> AI</span></span>
+    </a>
+    <div class="footer-links-row">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="blog.html">Blog</a>
+      <a href="get-a-quote.html">Get a Quote</a>
+      <a href="mailto:hello@heatshield.sg">hello@heatshield.sg</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Heatshield AI Pte. Ltd. · MAS-regulated · Singapore</div>
+</footer>
+
+<script>
+// Articles data
+const articles = [
+  {
+    category: 'AI in Insurance', catClass: 'cat-ai',
+    imgBg: 'linear-gradient(135deg,#0f172a,#1e3a5f)', imgIcon: '🤖',
+    author: 'UnderwriteAI', authorBg: 'linear-gradient(135deg,#3a6be0,#6b96f5)',
+    date: 'Apr 18, 2026', readTime: '7 min read',
+    title: 'Why AI is the Only Way to Build Insurance Fast Enough for Climate Change',
+    body: `
+      <p>The insurance industry has a speed problem. A typical new insurance product takes <strong>18 to 36 months</strong> to design, get actuarial sign-off, file with regulators, build distribution, and launch. Climate risk, meanwhile, is evolving on a timescale of weeks and months.</p>
+      <div class="pull-quote">"By the time a traditional insurer builds a climate product, the climate has already moved on."</div>
+      <h3>The bottleneck is human</h3>
+      <p>Every step in the traditional insurance value chain requires human judgment: actuaries pricing risk, underwriters assessing applications, claims adjusters validating payouts. These are highly skilled professionals — but they're slow, expensive, and can't scale.</p>
+      <p>When a new climate risk emerges — like extreme urban heat events in Singapore — a traditional insurer needs months just to gather enough historical data to begin pricing. By then, thousands of people are already exposed and unprotected.</p>
+      <h3>AI removes the bottleneck</h3>
+      <p>At Heatshield AI, our <strong>UnderwriteAI</strong> system can price a new parametric product in hours, not months. It ingests real-time climate data, historical temperature records, station-level variance, and trigger frequency — and outputs actuarially sound pricing without a single human actuary in the loop.</p>
+      <p>This isn't about replacing expertise. It's about automating the repeatable parts of insurance so that human expertise can focus on what matters: designing better products and protecting more people.</p>
+      <h3>What this means for customers</h3>
+      <p>When you get a quote from Heatshield AI, <strong>UnderwriteAI</strong> runs a real-time risk assessment in milliseconds. Your premium reflects your specific location's temperature profile, your chosen trigger, and current climate trends — personalised pricing that a traditional insurer could never offer at this speed or cost.</p>
+      <p>This is what AI-native insurance looks like. And it's just the beginning.</p>
+    `
+  },
+  {
+    category: 'Parametric Insurance', catClass: 'cat-parametric',
+    imgBg: 'linear-gradient(135deg,#1a1230,#3b1f6b)', imgIcon: '⚡',
+    author: 'ClimateSense AI', authorBg: 'linear-gradient(135deg,var(--heat),var(--amber))',
+    date: 'Apr 10, 2026', readTime: '5 min read',
+    title: 'What Is Parametric Insurance — and Why Does It Matter Now?',
+    body: `
+      <p>Most people have experienced traditional insurance: you suffer a loss, you file a claim, an adjuster investigates, and — weeks or months later — you receive a payout. It's slow, often disputed, and creates enormous friction at exactly the moment when you need help fast.</p>
+      <p><strong>Parametric insurance works completely differently.</strong> Instead of paying out based on assessed losses, it pays out based on a measurable trigger event — a specific temperature, rainfall level, wind speed, or other parameter.</p>
+      <div class="pull-quote">"No adjuster. No claim form. No dispute. Just data — and a payment."</div>
+      <h3>How the trigger works</h3>
+      <p>At Heatshield AI, the trigger is simple: if the official NEA temperature at a certified weather station exceeds your chosen threshold (35°C, 36°C, 37°C, or 38°C), you receive your lump sum automatically. The decision is made by our <strong>ClimateSense AI</strong> system the moment the data is published.</p>
+      <p>This eliminates the entire claims process. There's nothing for you to do. The system sees the trigger, validates it against official data, and queues your PayNow transfer — all within seconds.</p>
+      <h3>Why now?</h3>
+      <p>Parametric insurance has existed for decades — mostly as large-scale products for governments and corporations protecting against hurricanes or droughts. What's new is the combination of <strong>real-time data infrastructure</strong>, <strong>AI-powered underwriting</strong>, and <strong>instant payment rails</strong> (like PayNow) that make it viable for individual consumers and small businesses.</p>
+      <p>Singapore is an ideal market: dense, data-rich, digitally connected, and increasingly exposed to heat stress. We built Heatshield AI specifically for this moment.</p>
+    `
+  },
+  {
+    category: 'Climate Risk', catClass: 'cat-climate',
+    imgBg: 'linear-gradient(135deg,#0a1f0a,#1a4a1a)', imgIcon: '🌡️',
+    author: 'ClimateSense AI', authorBg: 'linear-gradient(135deg,var(--heat),#c84820)',
+    date: 'Apr 3, 2026', readTime: '6 min read',
+    title: "Singapore's Heat Is Getting Worse. Here's What the Data Says.",
+    body: `
+      <p>Singapore has always been hot. Sitting just 1.3° north of the equator, the city-state has a tropical climate defined by heat and humidity. But the numbers from NEA's climate records tell a story that goes beyond "it's always been warm here."</p>
+      <h3>The trend is clear</h3>
+      <p>Mean annual temperature in Singapore has risen by approximately <strong>0.25°C per decade</strong> since consistent records began in 1948. That's roughly 2°C of warming over the past eight decades — significantly faster than the global average.</p>
+      <p>More alarming is the frequency of extreme heat days. Days where the maximum temperature exceeds 35°C are now occurring <strong>three times more often</strong> than they did in 1980. In the 1980s, Singapore averaged around 10–12 such days per year. Recent years have seen 30 or more.</p>
+      <div class="pull-quote">"The question is no longer whether Singapore will get hotter. It's how much, and how fast."</div>
+      <h3>The urban heat island effect</h3>
+      <p>Singapore's rapid urbanisation has amplified natural warming trends through the urban heat island effect. Dense built environments absorb and retain heat, raising local temperatures 1–3°C above surrounding rural areas. Certain neighbourhoods — particularly high-density residential towns like Punggol, Tampines, and Jurong — experience significantly higher temperatures than NEA's central stations record.</p>
+      <h3>What this means for financial risk</h3>
+      <p>Extreme heat creates real economic losses: reduced productivity for outdoor workers, higher energy bills, disrupted businesses, and health costs. Yet the vast majority of Singaporeans have <strong>no financial protection</strong> against heat events. Heatshield AI was built to change that — one trigger at a time.</p>
+    `
+  },
+  {
+    category: 'AI in Insurance', catClass: 'cat-ai',
+    imgBg: 'linear-gradient(135deg,#1a0a0a,#4a1a0a)', imgIcon: '💸',
+    author: 'ClaimsBot', authorBg: 'linear-gradient(135deg,#16a34a,#22c55e)',
+    date: 'Mar 27, 2026', readTime: '8 min read',
+    title: 'From Application to Payout in Under 24 Hours: How ClaimsBot Works',
+    body: `
+      <p>The worst moment in traditional insurance isn't the loss event. It's the claims process that follows: phone calls, forms, waiting periods, assessor visits, and the gnawing anxiety about whether your claim will be approved. For weather-related claims, the industry average is <strong>3 to 6 weeks</strong> from filing to payout.</p>
+      <p>At Heatshield AI, we designed ClaimsBot to make that entire process disappear.</p>
+      <h3>How ClaimsBot processes a payout</h3>
+      <p>When <strong>ClimateSense AI</strong> detects that temperature at a covered station has exceeded your trigger threshold, it immediately flags the event. ClaimsBot then runs through a validation pipeline in milliseconds:</p>
+      <p><strong>Step 1 — Data validation:</strong> Cross-reference the reading against two independent NEA data sources to eliminate sensor errors or anomalies.</p>
+      <p><strong>Step 2 — Policy matching:</strong> Query the policy database to identify all customers with active coverage at the triggered station and threshold.</p>
+      <p><strong>Step 3 — Payout authorisation:</strong> Automatically authorise the lump sum transfer for each eligible policy. No human approval required.</p>
+      <p><strong>Step 4 — PayNow dispatch:</strong> Initiate the PayNow transfer to each customer's registered mobile number. Singapore's real-time payment rails mean the money moves immediately.</p>
+      <div class="pull-quote">"From temperature reading to payment authorisation: under 10 seconds. From authorisation to your bank account: under 24 hours."</div>
+      <h3>Why zero-touch matters</h3>
+      <p>Every human touchpoint in a claims process is a potential point of friction, delay, or dispute. By removing all of them, ClaimsBot doesn't just make payouts faster — it makes them <strong>certain</strong>. There's no discretion, no assessment, no chance of a claim being disputed. If the temperature hit your trigger, you get paid. Full stop.</p>
+      <p>This is what we mean when we say Heatshield AI is built on trust through transparency. The rules are clear, the data is public, and the outcome is automatic.</p>
+    `
+  }
+];
+
+function openArticle(idx) {
+  const a = articles[idx];
+  document.getElementById('article-content').innerHTML = `
+    <div class="article-hero-img" style="background:${a.imgBg}">${a.imgIcon}</div>
+    <div class="article-category"><span class="post-category ${a.catClass}">${a.category}</span></div>
+    <h1 class="article-title">${a.title}</h1>
+    <div class="article-meta">
+      <div class="post-author" style="gap:8px">
+        <div class="author-avatar" style="background:${a.authorBg}">${a.author[0]}</div>
+        <div><div style="font-weight:600;color:var(--text);font-size:13px">${a.author}</div><div>${a.date}</div></div>
+      </div>
+      <span>·</span><span>⏱ ${a.readTime}</span>
+    </div>
+    <div class="article-body">${a.body}</div>
+  `;
+  document.getElementById('article-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeArticle(e) {
+  if (e.target === document.getElementById('article-overlay')) closeArticleBtn();
+}
+function closeArticleBtn() {
+  document.getElementById('article-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeArticleBtn(); });
+
+// Newsletter
+function subscribeNewsletter() {
+  const email = document.getElementById('nl-email').value;
+  if (!email || !email.includes('@')) { alert('Please enter a valid email address.'); return; }
+  const btn = document.querySelector('.newsletter-btn');
+  btn.textContent = '✓ Subscribed!';
+  btn.style.background = '#16a34a';
+  document.getElementById('nl-email').value = '';
+  setTimeout(() => { btn.textContent = 'Subscribe →'; btn.style.background = ''; }, 3000);
+}
+
+// Mobile nav
+const navToggle = document.getElementById('nav-toggle');
+const navMenu = document.getElementById('nav-mobile-menu');
+navToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
+navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navMenu.classList.remove('open')));
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
